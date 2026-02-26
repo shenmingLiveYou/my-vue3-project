@@ -117,8 +117,8 @@ const loadPageLocales = async (pageNames) => {
       });
       i18n.global.mergeLocaleMessage("zh", {
         pages: {
-          ...i18n.global.getLocaleMessage("zh").pages,
-          [pageName]: zhModule.default,
+          ...i18n.global.getLocaleMessage("zh").pages, // 合并已有的页面消息
+          [pageName]: zhModule.default, // 添加新的页面消息
         },
       });
     } catch (error) {

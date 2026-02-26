@@ -2,19 +2,21 @@
 import { onMounted, onUnmounted, ref } from 'vue';
 import gsap from 'gsap';
 import { useI18n } from 'vue-i18n';
-import { useComponentI18n } from '@/composables/useComponentI18n'
-import { loadComponentLocales } from '@/locales'
+// import { useComponentI18n } from '@/composables/useComponentI18n'
+import { loadPageLocales } from '@/locales'
 import { useRouter } from 'vue-router';
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const router = useRouter();
 // 使用组件特定的国际化
-const { ct, t } = useComponentI18n('app')
+// const { ct, t } = useComponentI18n('app')
 const mainDiv = ref(null);
 const isLocalesLoaded = ref(false);
 
 onMounted(async () => {
+    // 基本用法 看官网api使用方式
+    // t('key.path')
     // 动态加载组件国际化
-    await loadComponentLocales(['app', 'hello'])
+    await loadPageLocales(['index'])
     isLocalesLoaded.value = true;
     toggleTimeline();
 });
@@ -42,17 +44,14 @@ onUnmounted(() => {
         </div>
     </div>
     <div v-if="isLocalesLoaded">
-        <p>{{ ct('greeting') }}</p>
-    </div>
-    <div v-if="isLocalesLoaded">
-        <p>{{ ct('greeting') }}</p>
+        <p>{{ t('pages.index.greeting') }}</p>
         <button @click="changeLanguage('en')">English</button>
         <button @click="changeLanguage('zh')">中文</button>
         <div>
             <router-link to="/">Home</router-link> |
             <router-link to="/about">About</router-link> |
             <router-link to="/test">Test</router-link> |
-            <span @click="router.push('/detail')">Detail</span>
+            <router-link to="/detail">Detail</router-link>
         </div>
     </div>
 </template>

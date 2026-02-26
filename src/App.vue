@@ -1,14 +1,14 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { loadComponentLocales } from './locales'
+// import { loadComponentLocales } from './locales'
 const { locale } = useI18n()
 
 const isLocalesLoaded = ref(false);
 
 onMounted(async () => {
   // 动态加载组件国际化
-  await loadComponentLocales(['app'])
+  // await loadComponentLocales(['app'])
   isLocalesLoaded.value = true;
 });
 
