@@ -1,0 +1,23 @@
+{
+  "title": "国际化示例",
+  "subtitle": "Vue 3 + Vue I18n 示例",
+  "sections": {
+    "basic": "基础翻译",
+    "format": "日期和数字格式化",
+    "interactive": "交互演示"
+  },
+  "labels": {
+    "greeting": "问候语",
+    "currentLang": "当前语言",
+    "date": "日期",
+    "currency": "货币",
+    "yourName": "你的名字"
+  },
+  "greeting": "你好，{name}！",
+  "language": "中文",
+  "welcome": "欢迎，{name}！",
+  "placeholders": {
+    "name": "请输入你的名字",
+    "guest": "访客"
+  }
+}

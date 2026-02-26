@@ -1,0 +1,23 @@
+{
+  "title": "Internationalization Demo",
+  "subtitle": "Vue 3 + Vue I18n Example",
+  "sections": {
+    "basic": "Basic Translations",
+    "format": "Date & Number Formatting",
+    "interactive": "Interactive Demo"
+  },
+  "labels": {
+    "greeting": "Greeting",
+    "currentLang": "Current Language",
+    "date": "Date",
+    "currency": "Currency",
+    "yourName": "Your Name"
+  },
+  "greeting": "Hello, {name}!",
+  "language": "English",
+  "welcome": "Welcome, {name}!",
+  "placeholders": {
+    "name": "Enter your name",
+    "guest": "Guest"
+  }
+}
