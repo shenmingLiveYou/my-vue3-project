@@ -10,4 +10,7 @@ export default defineConfig({
     },
     extensions: [".mjs", ".js", ".ts", ".jsx", ".tsx", ".json", ".vue"],
   },
+  esbuild: {
+    drop: ["debugger", "console"], // 移除调试语句和日志
+  },
 });
